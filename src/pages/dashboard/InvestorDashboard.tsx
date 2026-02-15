@@ -14,6 +14,8 @@ import { MeetingRequests } from '../../components/dashboard/MeetingRequests';
 import MeetingRequestModal from '../../components/calendar/MeetingRequestModal';
 import { WalletCard } from '../../components/payments/WalletCard';
 
+import { Walkthrough } from '../../components/ui/Walkthrough';
+
 export const InvestorDashboard: React.FC = () => {
   const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
@@ -22,6 +24,30 @@ export const InvestorDashboard: React.FC = () => {
   const [selectedEntrepreneurId, setSelectedEntrepreneurId] = useState<string | null>(null);
   
   if (!user) return null;
+
+  const steps = [
+    {
+      target: 'body',
+      content: 'Welcome to your Investor Dashboard! Find and manage your next big investment.',
+      placement: 'center' as const,
+    },
+    {
+      target: '#search-filters',
+      content: 'Use powerful filters to find startups matching your industry preference and criteria.',
+    },
+    {
+      target: '#wallet-section',
+      content: 'Manage your investment funds and track transaction history.',
+    },
+    {
+      target: '#meeting-widgets',
+      content: 'Keep track of upcoming pitches and meeting requests from entrepreneurs.',
+    },
+    {
+      target: '#featured-startups',
+      content: 'Explore featured startups and schedule meetings directly.',
+    }
+  ];
   
   // Get collaboration requests sent by this investor
   const sentRequests = getRequestsFromInvestor(user.id);
@@ -57,23 +83,27 @@ export const InvestorDashboard: React.FC = () => {
   
   return (
     <div className="space-y-6 animate-fade-in">
+      <Walkthrough steps={steps} pageKey="investor_dashboard" />
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Discover Startups</h1>
           <p className="text-gray-600">Find and connect with promising entrepreneurs</p>
         </div>
         
-        <Link to="/entrepreneurs">
-          <Button
-            leftIcon={<PlusCircle size={18} />}
-          >
-            View All Startups
-          </Button>
-        </Link>
+        <div className="flex gap-3 w-full sm:w-auto">
+          <Link to="/entrepreneurs" className="w-full sm:w-auto">
+            <Button
+              leftIcon={<PlusCircle size={18} />}
+              className="w-full sm:w-auto justify-center"
+            >
+              View All Startups
+            </Button>
+          </Link>
+        </div>
       </div>
       
       {/* Filters and search */}
-      <div className="flex flex-col md:flex-row gap-4">
+      <div id="search-filters" className="flex flex-col md:flex-row gap-4">
         <div className="w-full md:w-2/3">
           <Input
             placeholder="Search startups, industries, or keywords..."
@@ -106,14 +136,14 @@ export const InvestorDashboard: React.FC = () => {
       </div>
       
       {/* Wallet Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div id="wallet-section" className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
             <WalletCard />
         </div>
       </div>
 
       {/* Stats summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <Card className="bg-primary-50 border border-primary-100">
           <CardBody>
             <div className="flex items-center">
@@ -158,13 +188,13 @@ export const InvestorDashboard: React.FC = () => {
       </div>
 
       {/* Meeting Widgets */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div id="meeting-widgets" className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <UpcomingMeetings />
         <MeetingRequests />
       </div>
       
       {/* Entrepreneurs grid */}
-      <div>
+      <div id="featured-startups">
         <Card>
           <CardHeader>
             <h2 className="text-lg font-medium text-gray-900">Featured Startups</h2>

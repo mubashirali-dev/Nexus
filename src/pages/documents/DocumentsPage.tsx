@@ -104,8 +104,10 @@ export const DocumentsPage: React.FC = () => {
 
     setIsDrawing(true);
     const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
     ctx.beginPath();
-    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    ctx.moveTo((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
   };
 
   const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -116,7 +118,9 @@ export const DocumentsPage: React.FC = () => {
     if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
-    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    ctx.lineTo((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
     ctx.stroke();
   };
 
@@ -172,7 +176,7 @@ export const DocumentsPage: React.FC = () => {
       </div>
       
       {/* Document List */}
-      <Card>
+      <Card id="document-list">
         <CardHeader>
           <h2 className="text-lg font-medium text-gray-900">Files</h2>
         </CardHeader>
@@ -308,6 +312,39 @@ export const DocumentsPage: React.FC = () => {
                   onMouseMove={draw}
                   onMouseUp={stopDrawing}
                   onMouseLeave={stopDrawing}
+                  // Touch support
+                  onTouchStart={(e) => {
+                    const touch = e.touches[0];
+                    const canvas = canvasRef.current;
+                    if (!canvas) return;
+                    const rect = canvas.getBoundingClientRect();
+                    const scaleX = canvas.width / rect.width;
+                    const scaleY = canvas.height / rect.height;
+                    
+                    setIsDrawing(true);
+                    const ctx = canvas.getContext('2d');
+                    if (ctx) {
+                        ctx.beginPath();
+                        ctx.moveTo((touch.clientX - rect.left) * scaleX, (touch.clientY - rect.top) * scaleY);
+                    }
+                  }}
+                  onTouchMove={(e) => {
+                    if (!isDrawing) return;
+                    e.preventDefault(); // Prevent scrolling
+                    const touch = e.touches[0];
+                    const canvas = canvasRef.current;
+                    if (!canvas) return;
+                    const rect = canvas.getBoundingClientRect();
+                    const scaleX = canvas.width / rect.width;
+                    const scaleY = canvas.height / rect.height;
+                    
+                    const ctx = canvas.getContext('2d');
+                    if (ctx) {
+                        ctx.lineTo((touch.clientX - rect.left) * scaleX, (touch.clientY - rect.top) * scaleY);
+                        ctx.stroke();
+                    }
+                  }}
+                  onTouchEnd={stopDrawing}
                 />
               </div>
               

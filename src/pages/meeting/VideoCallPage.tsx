@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { 
   Mic, MicOff, Video, VideoOff, PhoneOff, 
   Monitor, Settings, Users, MessageSquare, 
-  MoreVertical, Shield 
+  MoreVertical, Shield, X 
 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../context/AuthContext';
@@ -142,56 +142,61 @@ export const VideoCallPage: React.FC = () => {
               </div>
               
               {/* Local User Video (PIP) */}
-              <div className="absolute bottom-6 right-6 w-48 h-36 bg-gray-900 rounded-lg overflow-hidden border border-gray-700 shadow-2xl transition-all hover:w-64 hover:h-48 cursor-pointer">
-                {isVideoEnabled ? (
-                  <video 
-                    ref={localVideoRef} 
-                    autoPlay 
-                    muted 
-                    playsInline 
-                    className="w-full h-full object-cover transform scale-x-[-1]" 
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gray-800 text-gray-500">
-                    <VideoOff size={24} />
-                  </div>
-                )}
-                <div className="absolute bottom-2 left-2 text-xs font-medium text-white/90 bg-black/40 px-2 py-0.5 rounded">
-                  You
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Chat Sidebar (Optional Toggle) */}
-        {showChat && (
-          <div className="w-80 bg-gray-900 border-l border-gray-800 flex flex-col">
-            <div className="p-4 border-b border-gray-800 font-semibold">In-call Messages</div>
-            <div className="flex-1 p-4 overflow-y-auto space-y-4">
-              <div className="bg-gray-800 p-3 rounded-lg rounded-tl-none self-start max-w-[85%]">
-                <p className="text-xs text-gray-400 mb-1">Jennifer Parker</p>
-                <p className="text-sm">Hi! I can see you clearly. Ready to start?</p>
-              </div>
-            </div>
-            <div className="p-4 border-t border-gray-800">
-              <div className="flex gap-2">
-                <input 
-                  type="text" 
-                  placeholder="Send a message..." 
-                  className="flex-1 bg-gray-800 border-transparent rounded-lg text-sm focus:ring-1 focus:ring-primary-500"
-                />
-                <button className="p-2 bg-primary-600 rounded-lg hover:bg-primary-700">
-                  <MessageSquare size={16} />
+                 <div className="absolute top-20 right-4 w-32 h-24 md:bottom-6 md:right-6 md:top-auto md:w-48 md:h-36 bg-gray-900 rounded-lg overflow-hidden border border-gray-700 shadow-2xl transition-all md:hover:w-64 md:hover:h-48 cursor-pointer z-20">
+                 {isVideoEnabled ? (
+                   <video 
+                     ref={localVideoRef} 
+                     autoPlay 
+                     muted 
+                     playsInline 
+                     className="w-full h-full object-cover transform scale-x-[-1]" 
+                   />
+                 ) : (
+                   <div className="w-full h-full flex items-center justify-center bg-gray-800 text-gray-500">
+                     <VideoOff size={24} />
+                   </div>
+                 )}
+                 <div className="absolute bottom-1 left-1 md:bottom-2 md:left-2 text-[10px] md:text-xs font-medium text-white/90 bg-black/40 px-1.5 py-0.5 rounded">
+                   You
+                 </div>
+               </div>
+             </div>
+           )}
+         </div>
+ 
+         {/* Chat Sidebar (Responsive) */}
+         {showChat && (
+           <div className="absolute inset-0 z-30 md:static md:w-80 bg-gray-900 border-l border-gray-800 flex flex-col">
+             <div className="p-4 border-b border-gray-800 font-semibold flex justify-between items-center">
+                <span>In-call Messages</span>
+                <button onClick={() => setShowChat(false)} className="md:hidden text-gray-400">
+                    <X size={20} />
                 </button>
-              </div>
-            </div>
-          </div>
-        )}
+             </div>
+             <div className="flex-1 p-4 overflow-y-auto space-y-4">
+               <div className="bg-gray-800 p-3 rounded-lg rounded-tl-none self-start max-w-[85%]">
+                 <p className="text-xs text-gray-400 mb-1">Jennifer Parker</p>
+                 <p className="text-sm">Hi! I can see you clearly. Ready to start?</p>
+               </div>
+             </div>
+             <div className="p-4 border-t border-gray-800">
+               <div className="flex gap-2">
+                 <input 
+                   type="text" 
+                   placeholder="Send a message..." 
+                   className="flex-1 bg-gray-800 border-transparent rounded-lg text-sm focus:ring-1 focus:ring-primary-500 text-white"
+                 />
+                 <button className="p-2 bg-primary-600 rounded-lg hover:bg-primary-700">
+                   <MessageSquare size={16} />
+                 </button>
+               </div>
+             </div>
+           </div>
+         )}
       </div>
 
       {/* Control Bar */}
-      <div className="h-20 bg-gray-900 border-t border-gray-800 flex items-center justify-center gap-4 px-6 z-20">
+      <div className="h-20 bg-gray-900 border-t border-gray-800 flex items-center justify-center gap-2 md:gap-4 px-2 md:px-6 z-20">
         {/* Left Controls */}
         <div className="absolute left-6 hidden md:flex items-center gap-2 text-gray-400">
           <p className="text-xs font-mono">{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
@@ -200,37 +205,37 @@ export const VideoCallPage: React.FC = () => {
         </div>
 
         {/* Center Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           <Button
             onClick={toggleAudio}
-            className={`rounded-full w-12 h-12 p-0 flex items-center justify-center transition-all ${isAudioEnabled ? 'bg-gray-800 hover:bg-gray-700 text-white border-0' : 'bg-red-500/20 text-red-500 hover:bg-red-500/30 border-red-500/50'}`}
+            className={`rounded-full w-10 h-10 md:w-12 md:h-12 p-0 flex items-center justify-center transition-all ${isAudioEnabled ? 'bg-gray-800 hover:bg-gray-700 text-white border-0' : 'bg-red-500/20 text-red-500 hover:bg-red-500/30 border-red-500/50'}`}
           >
             {isAudioEnabled ? <Mic size={20} /> : <MicOff size={20} />}
           </Button>
           
           <Button
             onClick={toggleVideo}
-            className={`rounded-full w-12 h-12 p-0 flex items-center justify-center transition-all ${isVideoEnabled ? 'bg-gray-800 hover:bg-gray-700 text-white border-0' : 'bg-red-500/20 text-red-500 hover:bg-red-500/30 border-red-500/50'}`}
+            className={`rounded-full w-10 h-10 md:w-12 md:h-12 p-0 flex items-center justify-center transition-all ${isVideoEnabled ? 'bg-gray-800 hover:bg-gray-700 text-white border-0' : 'bg-red-500/20 text-red-500 hover:bg-red-500/30 border-red-500/50'}`}
           >
             {isVideoEnabled ? <Video size={20} /> : <VideoOff size={20} />}
           </Button>
 
           <Button
             onClick={toggleScreenShare}
-            className={`rounded-full w-12 h-12 p-0 flex items-center justify-center transition-all ${isScreenSharing ? 'bg-primary-500/20 text-primary-500 border-primary-500/50' : 'bg-gray-800 hover:bg-gray-700 text-white border-0'}`}
+            className={`rounded-full w-10 h-10 md:w-12 md:h-12 p-0 flex items-center justify-center transition-all ${isScreenSharing ? 'bg-primary-500/20 text-primary-500 border-primary-500/50' : 'bg-gray-800 hover:bg-gray-700 text-white border-0'}`}
           >
             <Monitor size={20} />
           </Button>
           
           <Button
-            className="rounded-full w-12 h-12 p-0 flex items-center justify-center bg-gray-800 hover:bg-gray-700 text-white border-0"
+            className="rounded-full w-10 h-10 md:w-12 md:h-12 p-0 flex items-center justify-center bg-gray-800 hover:bg-gray-700 text-white border-0"
           >
             <MoreVertical size={20} />
           </Button>
 
           <Button
             onClick={endCall}
-            className="rounded-full w-16 h-12 flex items-center justify-center bg-red-600 hover:bg-red-700 text-white border-0 ml-4 px-6"
+            className="rounded-full w-12 h-10 md:w-16 md:h-12 flex items-center justify-center bg-red-600 hover:bg-red-700 text-white border-0 ml-2 md:ml-4 px-0 md:px-6"
           >
             <PhoneOff size={24} />
           </Button>

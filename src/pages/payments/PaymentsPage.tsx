@@ -8,23 +8,50 @@ import { DepositModal } from '../../components/payments/DepositModal';
 import { WithdrawModal } from '../../components/payments/WithdrawModal';
 import { Download, ArrowDownLeft, Send, Landmark, ArrowUpRight } from 'lucide-react';
 
+import { Walkthrough } from '../../components/ui/Walkthrough';
+
 export const PaymentsPage: React.FC = () => {
   const [isTransferOpen, setIsTransferOpen] = useState(false);
   const [isDepositOpen, setIsDepositOpen] = useState(false);
   const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
 
+  const steps = [
+    {
+      target: 'body',
+      content: 'Welcome to Payments! Manage your business finances here.',
+      placement: 'center' as const,
+    },
+    {
+      target: '#wallet-card',
+      content: 'View your total balance and copy your wallet address.',
+    },
+    {
+      target: '#header-actions',
+      content: 'Quickly export data or initiate a new transfer.',
+    },
+    {
+      target: '#quick-actions',
+      content: 'Access common actions like Deposit, Transfer, and Withdraw.',
+    },
+    {
+      target: '#transaction-history',
+      content: 'Review your recent transactions and their status.',
+    }
+  ];
+
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex justify-between items-center">
+      <Walkthrough steps={steps} pageKey="payments" />
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Payments & Finance</h1>
           <p className="text-gray-600">Manage your wallet, transactions, and funding</p>
         </div>
-        <div className="flex gap-2">
-            <Button variant="outline" leftIcon={<Download size={18} />}>
-                Export Statement
+        <div id="header-actions" className="flex flex-wrap gap-2 w-full sm:w-auto justify-end">
+            <Button variant="outline" leftIcon={<Download size={18} />} className="justify-center">
+                Export
             </Button>
-            <Button onClick={() => setIsTransferOpen(true)} leftIcon={<ArrowUpRight size={18} />}>
+            <Button onClick={() => setIsTransferOpen(true)} leftIcon={<ArrowUpRight size={18} />} className="justify-center">
                 New Transfer
             </Button>
         </div>
@@ -33,9 +60,11 @@ export const PaymentsPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Wallet & Quick Actions */}
         <div className="lg:col-span-1 space-y-6">
-            <WalletCard />
+            <div id="wallet-card">
+                <WalletCard />
+            </div>
             
-            <Card>
+            <Card id="quick-actions">
                 <CardBody>
                     <h3 className="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-wider">Quick Actions</h3>
                     <div className="grid grid-cols-2 gap-4">
@@ -80,7 +109,7 @@ export const PaymentsPage: React.FC = () => {
         </div>
 
         {/* Right Column: Transaction History */}
-        <div className="lg:col-span-2">
+        <div id="transaction-history" className="lg:col-span-2">
             <TransactionHistory />
         </div>
       </div>

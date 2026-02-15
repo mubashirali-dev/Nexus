@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams } from 'react-router-dom';
-import { Send, Phone, Video, Info, Smile } from 'lucide-react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { Send, Phone, Video, Info, Smile, ArrowLeft } from 'lucide-react';
 import { Avatar } from '../../components/ui/Avatar';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -14,6 +14,7 @@ import { MessageCircle } from 'lucide-react';
 
 export const ChatPage: React.FC = () => {
   const { userId } = useParams<{ userId: string }>();
+  const navigate = useNavigate();
   const { user: currentUser } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState('');
@@ -75,6 +76,14 @@ export const ChatPage: React.FC = () => {
           <>
             <div className="border-b border-gray-200 p-4 flex justify-between items-center">
               <div className="flex items-center">
+                <Button 
+                   variant="ghost" 
+                   size="sm" 
+                   className="md:hidden mr-2 -ml-2 text-gray-500"
+                   onClick={() => navigate('/messages')}
+                >
+                    <ArrowLeft size={20} />
+                </Button>
                 <Avatar
                   src={chatPartner.avatarUrl}
                   alt={chatPartner.name}

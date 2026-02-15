@@ -14,10 +14,36 @@ import UpcomingMeetings from '../../components/dashboard/UpcomingMeetings';
 import { MeetingRequests } from '../../components/dashboard/MeetingRequests';
 import { WalletCard } from '../../components/payments/WalletCard';
 
+import { Walkthrough } from '../../components/ui/Walkthrough';
+
 export const EntrepreneurDashboard: React.FC = () => {
   const { user } = useAuth();
   const [collaborationRequests, setCollaborationRequests] = useState<CollaborationRequest[]>([]);
-  const [recommendedInvestors, setRecommendedInvestors] = useState(investors.slice(0, 3));
+  const [recommendedInvestors] = useState(investors.slice(0, 3));
+
+  const steps = [
+    {
+      target: 'body',
+      content: 'Welcome to your Dashboard! This is your central hub for managing your startup.',
+      placement: 'center' as const,
+    },
+    {
+      target: '#find-investors-btn',
+      content: 'Ready to grow? Click here to browse and connect with potential investors.',
+    },
+    {
+      target: '#wallet-section',
+      content: 'Track your funding and manage your wallet balance here.',
+    },
+    {
+      target: '#stats-overview',
+      content: 'Get a quick overview of your network growth and pending requests.',
+    },
+    {
+      target: '#meeting-widgets',
+      content: 'Manage your schedule: View upcoming meetings and respond to new requests.',
+    }
+  ];
   
   useEffect(() => {
     if (user) {
@@ -41,30 +67,34 @@ export const EntrepreneurDashboard: React.FC = () => {
   
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex justify-between items-center">
+      <Walkthrough steps={steps} pageKey="entrepreneur_dashboard" />
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Welcome, {user.name}</h1>
           <p className="text-gray-600">Here's what's happening with your startup today</p>
         </div>
         
-        <Link to="/investors">
-          <Button
-            leftIcon={<PlusCircle size={18} />}
-          >
-            Find Investors
-          </Button>
-        </Link>
+        <div id="find-investors-btn" className="flex gap-3 w-full sm:w-auto">
+          <Link to="/investors" className="w-full sm:w-auto">
+            <Button
+              leftIcon={<PlusCircle size={18} />}
+              className="w-full sm:w-auto justify-center"
+            >
+              Find Investors
+            </Button>
+          </Link>
+        </div>
       </div>
       
       {/* Wallet Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div id="wallet-section" className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
             <WalletCard />
         </div>
       </div>
 
       {/* Summary cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div id="stats-overview" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <Card className="bg-primary-50 border border-primary-100">
           <CardBody>
             <div className="flex items-center">
@@ -111,7 +141,7 @@ export const EntrepreneurDashboard: React.FC = () => {
       </div>
 
       {/* Meeting Widgets */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div id="meeting-widgets" className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <UpcomingMeetings />
         <MeetingRequests />
       </div>

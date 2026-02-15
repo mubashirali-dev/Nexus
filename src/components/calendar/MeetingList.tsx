@@ -56,7 +56,7 @@ export const MeetingList: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-heading font-semibold">Your Meetings</h2>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {(['all', 'upcoming', 'pending', 'past'] as const).map((f) => (
             <button
               key={f}
