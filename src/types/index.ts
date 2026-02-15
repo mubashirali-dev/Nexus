@@ -76,6 +76,8 @@ export interface AuthContextType {
   forgotPassword: (email: string) => Promise<void>;
   resetPassword: (token: string, newPassword: string) => Promise<void>;
   updateProfile: (userId: string, updates: Partial<User>) => Promise<void>;
+  validateCredentials: (email: string, password: string, role: UserRole) => Promise<boolean>;
+  verifyOtp: (email: string, code: string) => Promise<boolean>;
   isAuthenticated: boolean;
   isLoading: boolean;
 }

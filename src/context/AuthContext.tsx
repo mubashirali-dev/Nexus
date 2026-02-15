@@ -169,6 +169,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Validate credentials without logging in (for multi-step login)
+  const validateCredentials = async (email: string, password: string, role: UserRole): Promise<boolean> => {
+    setIsLoading(true);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      const foundUser = users.find(u => u.email === email && u.role === role);
+      if (!foundUser) throw new Error('Invalid credentials');
+      return true;
+    } catch (error) {
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Verify OTP (Mock)
+  const verifyOtp = async (email: string, code: string): Promise<boolean> => {
+    setIsLoading(true);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      if (code.length !== 6 || isNaN(Number(code))) {
+         throw new Error('Invalid OTP code');
+      }
+      return true;
+    } catch (error) {
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const value = {
     user,
     login,
@@ -177,6 +208,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     forgotPassword,
     resetPassword,
     updateProfile,
+    validateCredentials,
+    verifyOtp,
     isAuthenticated: !!user,
     isLoading
   };

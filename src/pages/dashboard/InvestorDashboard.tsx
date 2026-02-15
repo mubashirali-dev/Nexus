@@ -1,26 +1,31 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, PieChart, Filter, Search, PlusCircle } from 'lucide-react';
+import { Users, PieChart, Filter, Search, PlusCircle, Bell } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Badge } from '../../components/ui/Badge';
 import { EntrepreneurCard } from '../../components/entrepreneur/EntrepreneurCard';
 import { useAuth } from '../../context/AuthContext';
-import { Entrepreneur } from '../../types';
 import { entrepreneurs } from '../../data/users';
 import { getRequestsFromInvestor } from '../../data/collaborationRequests';
+import UpcomingMeetings from '../../components/dashboard/UpcomingMeetings';
+import { MeetingRequests } from '../../components/dashboard/MeetingRequests';
+import MeetingRequestModal from '../../components/calendar/MeetingRequestModal';
+import { WalletCard } from '../../components/payments/WalletCard';
 
 export const InvestorDashboard: React.FC = () => {
   const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIndustries, setSelectedIndustries] = useState<string[]>([]);
+  const [isMeetingModalOpen, setIsMeetingModalOpen] = useState(false);
+  const [selectedEntrepreneurId, setSelectedEntrepreneurId] = useState<string | null>(null);
   
   if (!user) return null;
   
   // Get collaboration requests sent by this investor
   const sentRequests = getRequestsFromInvestor(user.id);
-  const requestedEntrepreneurIds = sentRequests.map(req => req.entrepreneurId);
+  const pendingRequests = sentRequests.filter(req => req.status === 'pending');
   
   // Filter entrepreneurs based on search and industry filters
   const filteredEntrepreneurs = entrepreneurs.filter(entrepreneur => {
@@ -100,8 +105,15 @@ export const InvestorDashboard: React.FC = () => {
         </div>
       </div>
       
+      {/* Wallet Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+            <WalletCard />
+        </div>
+      </div>
+
       {/* Stats summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="bg-primary-50 border border-primary-100">
           <CardBody>
             <div className="flex items-center">
@@ -129,22 +141,26 @@ export const InvestorDashboard: React.FC = () => {
             </div>
           </CardBody>
         </Card>
-        
-        <Card className="bg-accent-50 border border-accent-100">
+
+        <Card className="bg-primary-50 border border-primary-100">
           <CardBody>
             <div className="flex items-center">
-              <div className="p-3 bg-accent-100 rounded-full mr-4">
-                <Users size={20} className="text-accent-700" />
+              <div className="p-3 bg-primary-100 rounded-full mr-4">
+                <Bell size={20} className="text-primary-700" />
               </div>
               <div>
-                <p className="text-sm font-medium text-accent-700">Your Connections</p>
-                <h3 className="text-xl font-semibold text-accent-900">
-                  {sentRequests.filter(req => req.status === 'accepted').length}
-                </h3>
+                <p className="text-sm font-medium text-primary-700">Pending Requests</p>
+                <h3 className="text-xl font-semibold text-primary-900">{pendingRequests.length}</h3>
               </div>
             </div>
           </CardBody>
         </Card>
+      </div>
+
+      {/* Meeting Widgets */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <UpcomingMeetings />
+        <MeetingRequests />
       </div>
       
       {/* Entrepreneurs grid */}
@@ -161,6 +177,10 @@ export const InvestorDashboard: React.FC = () => {
                   <EntrepreneurCard
                     key={entrepreneur.id}
                     entrepreneur={entrepreneur}
+                    onScheduleClick={(id) => {
+                      setSelectedEntrepreneurId(id);
+                      setIsMeetingModalOpen(true);
+                    }}
                   />
                 ))}
               </div>
@@ -182,6 +202,13 @@ export const InvestorDashboard: React.FC = () => {
           </CardBody>
         </Card>
       </div>
+
+      <MeetingRequestModal
+        isOpen={isMeetingModalOpen}
+        onClose={() => setIsMeetingModalOpen(false)}
+        selectedSlot={null}
+        hostId={selectedEntrepreneurId || ''}
+      />
     </div>
   );
 };

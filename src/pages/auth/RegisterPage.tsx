@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { UserRole } from '../../types';
+import { PasswordStrengthMeter } from '../../components/auth/PasswordStrengthMeter';
 
 export const RegisterPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -131,6 +132,8 @@ export const RegisterPage: React.FC = () => {
               fullWidth
               startAdornment={<Lock size={18} />}
             />
+            
+            <PasswordStrengthMeter password={password} />
             
             <Input
               label="Confirm password"

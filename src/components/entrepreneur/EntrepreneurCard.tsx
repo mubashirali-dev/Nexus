@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MessageCircle, ExternalLink } from 'lucide-react';
+import { MessageCircle, ExternalLink, Calendar } from 'lucide-react';
 import { Entrepreneur } from '../../types';
 import { Card, CardBody, CardFooter } from '../ui/Card';
 import { Avatar } from '../ui/Avatar';
@@ -10,11 +10,13 @@ import { Button } from '../ui/Button';
 interface EntrepreneurCardProps {
   entrepreneur: Entrepreneur;
   showActions?: boolean;
+  onScheduleClick?: (id: string) => void;
 }
 
 export const EntrepreneurCard: React.FC<EntrepreneurCardProps> = ({
   entrepreneur,
-  showActions = true
+  showActions = true,
+  onScheduleClick
 }) => {
   const navigate = useNavigate();
   
@@ -80,9 +82,25 @@ export const EntrepreneurCard: React.FC<EntrepreneurCardProps> = ({
             size="sm"
             leftIcon={<MessageCircle size={16} />}
             onClick={handleMessage}
+            className="mr-2"
           >
             Message
           </Button>
+
+          {onScheduleClick && (
+            <Button
+              variant="outline"
+              size="sm"
+              leftIcon={<Calendar size={16} />}
+              onClick={(e) => {
+                e.stopPropagation();
+                onScheduleClick(entrepreneur.id);
+              }}
+              className="mr-2"
+            >
+              Schedule
+            </Button>
+          )}
           
           <Button
             variant="primary"
