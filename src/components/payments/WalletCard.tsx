@@ -4,9 +4,30 @@ import { Card, CardBody } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Wallet, ArrowUpRight, ArrowDownLeft, Plus } from 'lucide-react';
 
-export const WalletCard: React.FC = () => {
+interface WalletCardProps {
+  onDeposit?: () => void;
+  onTransfer?: () => void;
+}
+
+export const WalletCard: React.FC<WalletCardProps> = ({ onDeposit, onTransfer }) => {
   const { balance, deposit } = usePayment();
-  const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
+
+  const handleDeposit = () => {
+    if (onDeposit) {
+      onDeposit();
+    } else {
+      const amount = Number(window.prompt("Enter deposit amount:", "1000"));
+      if (amount > 0) deposit(amount);
+    }
+  };
+
+  const handleTransfer = () => {
+    if (onTransfer) {
+      onTransfer();
+    } else {
+      window.alert("Transfer feature is available in the Payments tab");
+    }
+  };
 
   return (
     <Card className="bg-gradient-to-r from-primary-700 to-primary-900 text-white">
@@ -29,17 +50,14 @@ export const WalletCard: React.FC = () => {
           <Button 
             className="flex-1 bg-white/20 hover:bg-white/30 text-white border-none backdrop-blur-sm"
             leftIcon={<Plus size={16} />}
-            onClick={() => {
-                const amount = Number(window.prompt("Enter deposit amount:", "1000"));
-                if (amount > 0) deposit(amount);
-            }}
+            onClick={handleDeposit}
           >
             Deposit
           </Button>
           <Button 
             className="flex-1 bg-white/20 hover:bg-white/30 text-white border-none backdrop-blur-sm"
             leftIcon={<ArrowUpRight size={16} />}
-            onClick={() => window.alert("Transfer feature is available in the Payments tab")}
+            onClick={handleTransfer}
           >
             Transfer
           </Button>

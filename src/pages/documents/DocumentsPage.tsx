@@ -53,6 +53,8 @@ const initialDocuments: Document[] = [
   },
 ];
 
+import { Walkthrough } from '../../components/ui/Walkthrough';
+
 export const DocumentsPage: React.FC = () => {
   const [documents, setDocuments] = useState<Document[]>(initialDocuments);
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
@@ -63,6 +65,23 @@ export const DocumentsPage: React.FC = () => {
   // Signature Pad Refs
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
+
+  // Walkthrough Steps
+  const steps = [
+    {
+        target: 'body',
+        content: 'Welcome to the Document Chamber! Here you can upload, review, and sign documents.',
+        placement: 'center' as const,
+    },
+    {
+        target: '#upload-btn',
+        content: 'Upload new contracts, NDAs, or agreements here.',
+    },
+    {
+        target: '#document-list',
+        content: 'View your files, track their status, and perform actions like signing or sharing.',
+    }
+  ];
 
   // File Upload Handler
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -155,6 +174,7 @@ export const DocumentsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-fade-in">
+      <Walkthrough steps={steps} pageKey="documents" />
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Document Chamber</h1>
@@ -168,6 +188,7 @@ export const DocumentsPage: React.FC = () => {
           onChange={handleFileUpload} 
         />
         <Button 
+          id="upload-btn"
           leftIcon={<Upload size={18} />}
           onClick={() => fileInputRef.current?.click()}
         >

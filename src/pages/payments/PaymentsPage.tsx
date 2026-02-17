@@ -61,7 +61,10 @@ export const PaymentsPage: React.FC = () => {
         {/* Left Column: Wallet & Quick Actions */}
         <div className="lg:col-span-1 space-y-6">
             <div id="wallet-card">
-                <WalletCard />
+                <WalletCard 
+                  onDeposit={() => setIsDepositOpen(true)} 
+                  onTransfer={() => setIsTransferOpen(true)} 
+                />
             </div>
             
             <Card id="quick-actions">

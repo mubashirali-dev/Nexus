@@ -23,10 +23,36 @@ const CONTACTS = [
   { id: 'e4', name: 'James Wilson', role: 'Entrepreneur', status: 'online', avatar: 'JW' },
 ];
 
+import { Walkthrough } from '../../components/ui/Walkthrough';
+
 export const VideoCallDashboard: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
+
+  const steps = [
+    {
+      target: 'body',
+      content: 'Welcome to Video Calls! Connect securely with potential investors or partners.',
+      placement: 'center' as const,
+    },
+    {
+      target: '#start-meeting-btn',
+      content: 'Start an instant video meeting right away.',
+    },
+    {
+      target: '#contact-search',
+      content: 'Search for specific contacts to call.',
+    },
+    {
+      target: '#recent-calls',
+      content: 'View your call history and quickly call back.',
+    },
+    {
+      target: '#contacts-list',
+      content: 'Browse your contacts and see their online status.',
+    }
+  ];
 
   const filteredContacts = CONTACTS.filter(contact => 
     contact.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -39,13 +65,14 @@ export const VideoCallDashboard: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <Walkthrough steps={steps} pageKey="video_dashboard" />
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Video Calls</h1>
           <p className="text-gray-600">Connect with investors and entrepreneurs.</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-          <div className="relative w-full sm:w-auto">
+          <div id="contact-search" className="relative w-full sm:w-auto">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
             <input
               type="text"
@@ -56,6 +83,7 @@ export const VideoCallDashboard: React.FC = () => {
             />
           </div>
           <button 
+            id="start-meeting-btn"
             onClick={() => startCall('instant-meeting')}
             className="flex items-center justify-center gap-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors w-full sm:w-auto"
           >
@@ -67,7 +95,7 @@ export const VideoCallDashboard: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Calls Section */}
-        <div className="lg:col-span-2 space-y-4">
+        <div id="recent-calls" className="lg:col-span-2 space-y-4">
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
               <h2 className="font-semibold text-gray-900 flex items-center gap-2">
@@ -112,7 +140,7 @@ export const VideoCallDashboard: React.FC = () => {
         </div>
 
         {/* Contacts Section */}
-        <div className="space-y-4">
+        <div id="contacts-list" className="space-y-4">
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
              <div className="px-6 py-4 border-b border-gray-100">
               <h2 className="font-semibold text-gray-900 flex items-center gap-2">

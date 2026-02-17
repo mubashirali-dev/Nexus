@@ -13,6 +13,8 @@ import { investors } from '../../data/users';
 import UpcomingMeetings from '../../components/dashboard/UpcomingMeetings';
 import { MeetingRequests } from '../../components/dashboard/MeetingRequests';
 import { WalletCard } from '../../components/payments/WalletCard';
+import { DepositModal } from '../../components/payments/DepositModal';
+import { TransferModal } from '../../components/payments/TransferModal';
 
 import { Walkthrough } from '../../components/ui/Walkthrough';
 
@@ -20,6 +22,8 @@ export const EntrepreneurDashboard: React.FC = () => {
   const { user } = useAuth();
   const [collaborationRequests, setCollaborationRequests] = useState<CollaborationRequest[]>([]);
   const [recommendedInvestors] = useState(investors.slice(0, 3));
+  const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
+  const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
 
   const steps = [
     {
@@ -89,7 +93,10 @@ export const EntrepreneurDashboard: React.FC = () => {
       {/* Wallet Section */}
       <div id="wallet-section" className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
-            <WalletCard />
+            <WalletCard 
+              onDeposit={() => setIsDepositModalOpen(true)} 
+              onTransfer={() => setIsTransferModalOpen(true)} 
+            />
         </div>
       </div>
 
@@ -201,6 +208,8 @@ export const EntrepreneurDashboard: React.FC = () => {
           </Card>
         </div>
       </div>
+      <DepositModal isOpen={isDepositModalOpen} onClose={() => setIsDepositModalOpen(false)} />
+      <TransferModal isOpen={isTransferModalOpen} onClose={() => setIsTransferModalOpen(false)} />
     </div>
   );
 };
